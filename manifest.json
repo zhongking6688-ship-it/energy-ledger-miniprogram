@@ -1,0 +1,22 @@
+{
+    "name": "聪明的早餐",
+    "appid": "__UNI__BREAKFAST",
+    "description": "研究生专属早餐与专注力管理",
+    "versionName": "1.0.0",
+    "versionCode": "100",
+    "transformPx": false,
+    "app-plus": {
+        "modules": {
+            "Push": {}
+        },
+        "distribute": {
+            "android": {
+                "permissions": [
+                    "<uses-permission android:name=\"android.permission.INTERNET\"/>",
+                    "<uses-permission android:name=\"android.permission.VIBRATE\"/>",
+                    "<uses-permission android:name=\"android.permission.RECEIVE_BOOT_COMPLETED\"/>"
+                ]
+            }
+        }
+    }
+}

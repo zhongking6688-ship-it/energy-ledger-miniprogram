@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>精力账本</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+    <div id="app">
+        <header class="premium-header">
+            <div class="header-content">
+                <h1>精力账本 <span class="shine">⚡</span></h1>
+                <p class="date-tag">吃什么，决定了你是什么状态</p>
+            </div>
+        </header>
+
+        <main class="container">
+            <!-- 视图 A：控制台 -->
+            <section id="view-console" class="view-section active">
+                
+                <!-- 预警提示区 (动态显示) -->
+                <div id="alert-banner" class="alert-banner hidden"></div>
+
+                <!-- 记录区域 -->
+                <div class="glass-panel input-panel">
+                    <h2>📝 记录当下饮食</h2>
+                    
+                    <!-- AI 图像识别区 -->
+                    <div class="camera-zone" id="camera-btn">
+                        <span class="camera-icon">📷</span>
+                        <p>拍照/上传识别食物</p>
+                        <input type="file" id="image-upload" accept="image/*" style="display:none;">
+                    </div>
+                    
+                    <!-- 辅助文本输入 -->
+                    <div class="text-input-group">
+                        <input type="text" id="food-input" placeholder="或手动输入，例如: 拿铁+牛角包" class="premium-input">
+                        <button id="btn-save-food" class="primary-btn small-btn">记录</button>
+                    </div>
+
+                    <!-- 快速选择词条 -->
+                    <div class="quick-tags" id="quick-tags-container">
+                        <!-- 动态渲染历史词条 -->
+                    </div>
+                </div>
+
+                <!-- 待反馈区域 (如果有未完成的进食记录) -->
+                <div id="pending-feedback-panel" class="glass-panel feedback-panel hidden">
+                    <h2>🤔 餐后感受打卡</h2>
+                    <p class="feedback-prompt">距离您上次吃 <strong id="last-food-name">...</strong> 已经过了一段时间，现在的精力状态如何？</p>
+                    
+                    <div class="status-options grid-options">
+                        <button class="opt-btn" data-status="energetic">🚀 极度专注</button>
+                        <button class="opt-btn" data-status="normal">😐 状态平稳</button>
+                        <button class="opt-btn" data-status="sleepy">🥱 犯困/脑雾</button>
+                        <button class="opt-btn" data-status="sick">🤢 肠胃不适</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 视图 B：精力账本 -->
+            <section id="view-insights" class="view-section hidden">
+                
+                <!-- 氪星红名单 -->
+                <div class="glass-panel insight-card danger">
+                    <h2>❌ 疲劳氪星 (建议避开)</h2>
+                    <div class="insight-tags" id="red-list-container">
+                        <span class="empty-text">积累更多数据后展示</span>
+                    </div>
+                </div>
+
+                <!-- 能量绿名单 -->
+                <div class="glass-panel insight-card success">
+                    <h2>✅ 超级燃料 (高效源泉)</h2>
+                    <div class="insight-tags" id="green-list-container">
+                        <span class="empty-text">积累更多数据后展示</span>
+                    </div>
+                </div>
+                
+                <!-- 历史流水账 -->
+                <div class="glass-panel timeline-card">
+                    <h2>📅 饮食日记</h2>
+                    <div id="history-timeline" class="timeline-container">
+                        <!-- 动态渲染 -->
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- 底部导航 -->
+        <nav class="navigation-bar shadow">
+            <button id="nav-console" class="nav-item active nav-btn">✏️ 记录</button>
+            <button id="nav-insights" class="nav-item nav-btn">📊 账本</button>
+        </nav>
+        
+        <div id="toast-container" class="toast-container"></div>
+    </div>
+    <script type="module" src="./main.js"></script>
+</body>
+</html>

@@ -1,0 +1,82 @@
+<view class="app-container">
+  <!-- 头部 -->
+  <view class="premium-header">
+    <view class="header-content">
+      <text class="h1">精力账本 ⚡</text>
+      <text class="date-tag">吃什么，决定了你是什么状态</text>
+    </view>
+  </view>
+
+  <view class="container">
+    <!-- 实时预警横幅 -->
+    <view class="alert-banner {{showAlert ? '' : 'hidden'}}" wx:if="{{showAlert}}">
+      <text>⚠️ 警告：记录显示【{{warningFood}}】曾多次导致您犯困，建议避开！</text>
+    </view>
+
+    <!-- 视图切换导航 -->
+    <view class="tab-nav">
+      <view class="tab-item {{currentTab === 'console' ? 'active' : ''}}" bindtap="switchTab" data-tab="console">✏️ 记录</view>
+      <view class="tab-item {{currentTab === 'insights' ? 'active' : ''}}" bindtap="switchTab" data-tab="insights">📊 账本</view>
+    </view>
+
+    <!-- 控制台 -->
+    <view class="view-section" wx:if="{{currentTab === 'console'}}">
+      <view class="glass-panel input-panel" wx:if="{{!pendingRecord}}">
+        <view class="section-title">📝 记录当下饮食</view>
+        <view class="camera-zone" bindtap="onCameraTap">
+          <text class="camera-icon">📷</text>
+          <text>拍照/上传识别食物</text>
+        </view>
+        <view class="text-input-group">
+          <input class="premium-input" placeholder="输入食物，如: 牛奶+面包" value="{{foodInput}}" bindinput="onFoodInput" />
+          <button class="primary-btn" bindtap="saveFoodRecord">记录</button>
+        </view>
+        <view class="quick-tags">
+          <view class="quick-tag" wx:for="{{quickTags}}" wx:key="*this" bindtap="onTagTap" data-val="{{item}}">{{item}}</view>
+        </view>
+      </view>
+
+      <!-- 待反馈区域 -->
+      <view class="glass-panel feedback-panel" wx:if="{{pendingRecord}}">
+        <view class="section-title">🤔 餐后感受打卡</view>
+        <view class="feedback-prompt">吃完 <text class="bold">{{pendingRecord.food}}</text> 已经过了一段时间，现在的感觉如何？</view>
+        <view class="grid-options">
+          <button class="opt-btn" bindtap="saveFeedback" data-status="energetic">🚀 极度专注</button>
+          <button class="opt-btn" bindtap="saveFeedback" data-status="normal">😐 状态平稳</button>
+          <button class="opt-btn" bindtap="saveFeedback" data-status="sleepy">🥱 犯困/脑雾</button>
+          <button class="opt-btn" bindtap="saveFeedback" data-status="sick">🤢 肠胃不适</button>
+        </view>
+      </view>
+    </view>
+
+    <!-- 账本页 -->
+    <view class="view-section" wx:if="{{currentTab === 'insights'}}">
+      <view class="glass-panel insight-card danger">
+        <view class="section-title">❌ 疲劳氪星 (避坑区)</text>
+        <view class="insight-tags">
+          <text class="food-chip danger" wx:for="{{redList}}" wx:key="*this">{{item}}</text>
+          <text class="empty-text" wx:if="{{redList.length === 0}}">坚持记录即可看到避坑指南</text>
+        </view>
+      </view>
+
+      <view class="glass-panel insight-card success">
+        <view class="section-title">✅ 超级燃料 (高效源)</text>
+        <view class="insight-tags">
+          <text class="food-chip success" wx:for="{{greenList}}" wx:key="*this">{{item}}</text>
+          <text class="empty-text" wx:if="{{greenList.length === 0}}">坚持记录来发现能量之源</text>
+        </view>
+      </view>
+
+      <view class="glass-panel timeline-card">
+        <view class="section-title">📅 饮食日记</view>
+        <view class="timeline-container">
+          <view class="timeline-item" wx:for="{{history}}" wx:key="id">
+            <view class="tl-time">{{item.time}}</view>
+            <view class="tl-food">{{item.food}}</view>
+            <view class="tl-status {{item.statusClass}}">状态: {{item.statusEmoji}} {{item.statusText}}</view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

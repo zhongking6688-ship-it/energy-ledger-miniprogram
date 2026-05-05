@@ -1,0 +1,25 @@
+
+# Node modules
+node_modules/
+
+# IDE files
+.project
+.classpath
+.settings/
+.vscode/
+.idea/
+
+# WeChat dev tools files
+project.private.config.json
+unpackage/
+
+# Build files
+dist/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# App logs
+logs/
+*.log
