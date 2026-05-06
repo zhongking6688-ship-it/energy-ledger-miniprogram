@@ -8,7 +8,14 @@ Page({
     redList: [],
     greenList: [],
     showAlert: false,
-    warningFood: ''
+    warningFood: '',
+    forceShowFeedback: false
+  },
+
+  onLoad(options) {
+    if (options && options.action === 'feedback') {
+      this.setData({ forceShowFeedback: true });
+    }
   },
 
   onShow() {
@@ -18,7 +25,12 @@ Page({
   refreshData() {
     const history = wx.getStorageSync('diet_history') || [];
     const pending = wx.getStorageSync('pending_record') || null;
-    this.setData({ history, pendingRecord: pending });
+    let showPending = false;
+    if (pending) {
+      if (this.data.forceShowFeedback) showPending = true;
+      if (Date.now() - pending.id > 2 * 60 * 60 * 1000) showPending = true;
+    }
+    this.setData({ history, pendingRecord: showPending ? pending : null });
     this.analyzeHistory(history);
     this.renderQuickTags(history);
   },
@@ -51,16 +63,34 @@ Page({
 
   saveFoodRecord() {
     if (!this.data.foodInput) return;
+    const food = this.data.foodInput;
     const record = {
       id: Date.now(),
-      food: this.data.foodInput,
+      food: food,
       time: new Date().toLocaleString('zh-CN', { hour12: false }),
       status: null
     };
-    wx.setStorageSync('pending_record', record);
-    this.setData({ foodInput: '', showAlert: false });
-    wx.showToast({ title: '记录成功', icon: 'success' });
-    this.refreshData();
+
+    wx.requestSubscribeMessage({
+      tmplIds: ['DbBHB1jvLwT6sE_Kt94T8awVupaKk9g8h_4cnct8EBQ'],
+      complete: () => {
+        wx.setStorageSync('pending_record', record);
+        this.setData({ foodInput: '', showAlert: false });
+        
+        if (wx.cloud) {
+          wx.cloud.database().collection('diet_records').add({
+            data: {
+              food: food,
+              status: 'pending',
+              createdAt: wx.cloud.database().serverDate()
+            }
+          }).catch(err => console.error("Cloud DB Error:", err));
+        }
+
+        wx.showToast({ title: '已记录，2小时后提醒', icon: 'none' });
+        this.refreshData();
+      }
+    });
   },
 
   saveFeedback(e) {
@@ -83,7 +113,9 @@ Page({
     const history = wx.getStorageSync('diet_history') || [];
     history.push(pending);
     wx.setStorageSync('diet_history', history);
+    
     wx.removeStorageSync('pending_record');
+    this.setData({ forceShowFeedback: false });
     
     wx.showToast({ title: '反馈已记录', icon: 'success' });
     this.refreshData();
@@ -116,4 +148,4 @@ Page({
   onCameraTap() {
     wx.showModal({ title: 'AI 识别', content: '即将接入 Gemini 识图接口...', showCancel: false });
   }
-})
+});

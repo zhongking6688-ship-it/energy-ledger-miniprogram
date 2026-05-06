@@ -27,10 +27,8 @@
           <text class="camera-icon">📷</text>
           <text>拍照/上传识别食物</text>
         </view>
-        <view class="text-input-group">
-          <input class="premium-input" placeholder="输入食物，如: 牛奶+面包" value="{{foodInput}}" bindinput="onFoodInput" />
-          <button class="primary-btn" bindtap="saveFoodRecord">记录</button>
-        </view>
+        <input class="premium-input" placeholder="输入食物，如: 牛奶+面包" value="{{foodInput}}" bindinput="onFoodInput" />
+        <button class="primary-btn" bindtap="saveFoodRecord">记录</button>
         <view class="quick-tags">
           <view class="quick-tag" wx:for="{{quickTags}}" wx:key="*this" bindtap="onTagTap" data-val="{{item}}">{{item}}</view>
         </view>
@@ -52,7 +50,7 @@
     <!-- 账本页 -->
     <view class="view-section" wx:if="{{currentTab === 'insights'}}">
       <view class="glass-panel insight-card danger">
-        <view class="section-title">❌ 疲劳氪星 (避坑区)</text>
+        <view class="section-title">❌ 疲劳氪星 (避坑区)</view>
         <view class="insight-tags">
           <text class="food-chip danger" wx:for="{{redList}}" wx:key="*this">{{item}}</text>
           <text class="empty-text" wx:if="{{redList.length === 0}}">坚持记录即可看到避坑指南</text>
@@ -60,7 +58,7 @@
       </view>
 
       <view class="glass-panel insight-card success">
-        <view class="section-title">✅ 超级燃料 (高效源)</text>
+        <view class="section-title">✅ 超级燃料 (高效源)</view>
         <view class="insight-tags">
           <text class="food-chip success" wx:for="{{greenList}}" wx:key="*this">{{item}}</text>
           <text class="empty-text" wx:if="{{greenList.length === 0}}">坚持记录来发现能量之源</text>
